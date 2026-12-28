@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-electric-blue: #0b2d6b;
+  --color-deep-navy: #071b42;
+  --color-bright-yellow: #f4e000;
+  --color-editorial-white: #f8f8f8;
+  --color-vibrant-red: #ff2a2a;
+
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-condensed: var(--font-league-gothic), var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-electric: #0b2d6b;
+  --bg-deep-navy: #071b42;
+  --bg-white: #f8f8f8;
+  --accent-yellow: #f4e000;
+  --accent-red: #ff2a2a;
+}
+
+html {
+  scroll-behavior: auto;
+  background-color: #0b2d6b;
+  color: #f8f8f8;
+  overflow-x: clip;
+}
+
+/* Desktop & Laptop: Full-screen chapter scroll snapping */
+@media (min-width: 1024px) {
+  html {
+    scroll-snap-type: y mandatory;
+  }
+}
+
+.chapter-section {
+  min-height: 100svh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* Laptop viewport adaptation (e.g. 1280x720, 1366x768) so dense chapters fit 100svh */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .laptop-compact-section {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+
+  .laptop-compact-header {
+    padding-bottom: 0.4rem !important;
+  }
+
+  .laptop-compact-heading {
+    font-size: 1.85rem !important;
+  }
+
+  .laptop-compact-preview {
+    height: 6.75rem !important;
+    min-height: 6.75rem !important;
+  }
+
+  .laptop-compact-preview > div,
+  .laptop-compact-featured > div {
+    padding: 0.5rem 0.75rem !important;
+  }
+
+  .laptop-compact-featured {
+    min-height: 7.75rem !important;
+  }
+
+  .laptop-compact-card-body {
+    padding: 0.55rem 0.8rem !important;
+  }
+
+  .laptop-compact-card-actions {
+    margin-top: 0.35rem !important;
+    padding-top: 0.35rem !important;
+  }
+
+  .laptop-compact-slide {
+    height: 374px !important;
+  }
+
+  .laptop-compact-slide-preview {
+    height: 146px !important;
+  }
+
+  .laptop-compact-whatsnext-heading {
+    font-size: 2.35rem !important;
+  }
+
+  .laptop-compact-whatsnext-grid {
+    gap: 1.5rem !important;
+    padding-top: 0.35rem !important;
+    padding-bottom: 0.35rem !important;
+  }
+
+  .laptop-compact-whatsnext-stack {
+    margin-top: 0.7rem !important;
+  }
+
+  .laptop-compact-whatsnext-callout {
+    margin-top: 0.7rem !important;
+    padding: 0.75rem 0.9rem !important;
+  }
+
+  .laptop-compact-whatsnext-svg {
+    height: 6.75rem !important;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #0b2d6b;
+  color: #f8f8f8;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@keyframes cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.terminal-cursor {
+  animation: cursor-blink 1s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+    scroll-snap-type: y proximity;
+  }
+
+  .terminal-cursor {
+    animation: none;
+  }
+}
+
+::selection {
+  background-color: #f4e000;
+  color: #0b2d6b;
+}
+
+/* Subtle architectural grid texture for light editorial sections */
+.bg-editorial-grid {
+  background-color: #f8f8f8;
+  background-image:
+    linear-gradient(to right, rgba(11, 45, 107, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 45, 107, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Subtle technical coordinate grid for deep navy developer & toolkit sections */
+.bg-navy-grid {
+  background-color: #071b42;
+  background-image:
+    linear-gradient(to right, rgba(248, 248, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(248, 248, 248, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Editorial slanted display feel matching reference poster typography */
+.display-slant {
+  font-family: var(--font-display);
+  font-style: italic;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+}
+
+.display-tight {
+  font-family: var(--font-display);
+  letter-spacing: -0.035em;
+  line-height: 0.94;
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #071b42;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(244, 224, 0, 0.45);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f4e000;
+}
